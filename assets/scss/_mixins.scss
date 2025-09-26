@@ -1,0 +1,76 @@
+/* Button Mixin */
+@mixin button(
+  $bg-color,
+  $text-color: #fff,
+  $box-shadow: none,
+  $padding: 18px 24px,
+  $radius: 12px,
+  $font-weight: 500,
+  $hover-bg: null,
+  $hover-text: null,
+  $active-bg: null,
+  $active-text: null
+) {
+  display: inline-flex;
+  background-color: $bg-color;
+  color: $text-color;
+  padding: $padding;
+  border-radius: $radius;
+  border: none;
+  cursor: pointer;
+  font-weight: $font-weight;
+  transition: all 0.3s ease;
+  // line-height: 1.125em;
+  height: 56px;
+  box-shadow: $box-shadow;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+
+  @if $hover-bg != null or $hover-text != null {
+    &:hover {
+      @if $hover-bg != null {
+        background-color: $hover-bg;
+      }
+      @if $hover-text != null {
+        color: $hover-text;
+      }
+    }
+  }
+
+  @if $active-bg != null or $active-text != null {
+    &:active {
+      @if $active-bg != null {
+        background-color: $active-bg;
+      }
+      @if $active-text != null {
+        color: $active-text;
+      }
+    }
+  }
+}
+
+/* Media Queries */
+@mixin query-to($breakpoint) {
+  @if $breakpoint == sm {
+    @media (min-width: 576px) {
+      @content;
+    }
+  } @else if $breakpoint == md {
+    @media (min-width: 768px) {
+      @content;
+    }
+  } @else if $breakpoint == lg {
+    @media (min-width: 992px) {
+      @content;
+    }
+  } @else if $breakpoint == xl {
+    @media (min-width: 1200px) {
+      @content;
+    }
+  } @else if $breakpoint == xxl {
+    @media (min-width: 1400px) {
+      @content;
+    }
+  }
+}
